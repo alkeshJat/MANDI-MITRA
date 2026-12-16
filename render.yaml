@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: mandimitra-xai-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DATAGOV_API_KEY
+        sync: false
+      - key: ALLOWED_ORIGINS
+        value: '["http://localhost:5173"]'
+      - key: MONGODB_URI
+        sync: false

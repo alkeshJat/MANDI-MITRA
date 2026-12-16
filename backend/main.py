@@ -5,9 +5,23 @@ from backend.routers import predict, explain, recommend, crops, mandis, health, 
 from backend.config import settings
 from backend.services.model_service import ModelService
 from backend.services.cache_service import CacheService
+import asyncio
 import logging
 
 logger = logging.getLogger(__name__)
+
+
+async def _background_mandi_sync():
+    """Run non-blocking Agmarknet sync on startup when DATAGOV_API_KEY is configured."""
+    if not settings.DATAGOV_API_KEY:
+        return
+    try:
+        from scripts.fetch_live_mandi_data import main as sync_mandi_data
+        logger.info("Starting background Agmarknet live price sync...")
+        await sync_mandi_data()
+    except Exception as e:
+        logger.warning(f"Background Agmarknet sync skipped/failed: {e}")
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -17,8 +31,10 @@ async def lifespan(app: FastAPI):
     app.state.model_service.load_model(settings.MODEL_PATH)
     app.state.cache_service = CacheService()
     logger.info("Model loaded. App ready.")
+    sync_task = asyncio.create_task(_background_mandi_sync())
     yield
     # Shutdown cleanup
+    sync_task.cancel()
     logger.info("Shutting down...")
 
 app = FastAPI(
