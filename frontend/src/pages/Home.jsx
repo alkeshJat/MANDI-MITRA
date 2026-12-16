@@ -128,7 +128,7 @@ const Home = ({ language }) => {
               boxShadow: '0 4px 14px rgba(0,0,0,0.15)',
               transition: 'transform 0.2s, box-shadow 0.2s',
             }}>
-              📊 {en ? 'Open Dashboard' : 'डैशबोर्ड खोलें'}
+              {en ? 'Open Dashboard' : 'डैशबोर्ड खोलें'}
             </Link>
             <Link to="/recommend" style={{
               display: 'inline-flex', alignItems: 'center', gap: 8,
@@ -138,7 +138,7 @@ const Home = ({ language }) => {
               fontWeight: 600, fontSize: 15, backdropFilter: 'blur(4px)',
               transition: 'background 0.2s',
             }}>
-              💡 {en ? 'Get Smart Advice' : 'स्मार्ट सुझाव'}
+              {en ? 'Get Smart Advice' : 'स्मार्ट सुझाव'}
             </Link>
           </div>
         </div>

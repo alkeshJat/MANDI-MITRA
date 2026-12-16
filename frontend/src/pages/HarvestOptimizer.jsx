@@ -73,7 +73,7 @@ const HarvestOptimizer = ({ language }) => {
       {/* Header */}
       <div style={{ marginBottom: '2rem' }}>
         <h1 style={{ fontSize: 26, fontWeight: 800, color: '#111827', marginBottom: 8 }}>
-          {language === 'en' ? 'Harvest Window Optimizer' : 'फसल कटाई अनुकूलक'} <span style={{fontSize:24}}>🚜</span>
+          {language === 'en' ? 'Harvest Window Optimizer' : 'फसल कटाई अनुकूलक'}
         </h1>
         <p style={{ color: '#6b7280', fontSize: 15 }}>
           {language === 'en' 
@@ -173,7 +173,7 @@ const HarvestOptimizer = ({ language }) => {
           {/* Chart Section */}
           <div style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 12, padding: '1.5rem' }}>
             <h3 style={{ fontSize: 16, fontWeight: 700, marginBottom: '1.5rem', color: '#111827' }}>
-              📊 {language === 'en' ? 'Revenue & Weather Projection (Next 14 Days)' : 'राजस्व और मौसम का अनुमान (अगले 14 दिन)'}
+              {language === 'en' ? 'Revenue & Weather Projection (Next 14 Days)' : 'राजस्व और मौसम का अनुमान (अगले 14 दिन)'}
             </h3>
             <div style={{ width: '100%', height: 350 }}>
               <ResponsiveContainer>

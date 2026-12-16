@@ -71,7 +71,7 @@ const Dashboard = ({ language }) => {
       }}>
         <div>
           <h1 style={{ fontSize: 24, fontWeight: 800, color: '#111827' }}>
-            {selectedCrop?.emoji} {language === 'en' ? 'Market Overview' : 'बाजार अवलोकन'}
+            {language === 'en' ? 'Market Overview' : 'बाजार अवलोकन'}
           </h1>
           <p style={{ color: '#6b7280', fontSize: 14, marginTop: 4 }}>
             {language === 'en'

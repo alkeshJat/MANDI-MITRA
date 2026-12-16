@@ -41,7 +41,6 @@ function App() {
       }}>
         {/* Logo */}
         <NavLink to="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 10 }}>
-          <span style={{ fontSize: 28 }}>🌾</span>
           <span style={{
             fontWeight: 900, fontSize: 20, letterSpacing: '-0.02em',
             background: 'linear-gradient(135deg, #166534, #16a34a)',
@@ -55,11 +54,11 @@ function App() {
 
         {/* Nav Links */}
         <div style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
-          <NavLink to="/dashboard" style={navLinkStyle}>📊 Dashboard</NavLink>
-          <NavLink to="/forecast" style={navLinkStyle}>📈 Forecast</NavLink>
-          <NavLink to="/explain" style={navLinkStyle}>🧠 Why?</NavLink>
-          <NavLink to="/recommend" style={navLinkStyle}>💡 Recommend</NavLink>
-          <NavLink to="/harvest" style={navLinkStyle}>🚜 Harvest</NavLink>
+          <NavLink to="/dashboard" style={navLinkStyle}>Dashboard</NavLink>
+          <NavLink to="/forecast" style={navLinkStyle}>Forecast</NavLink>
+          <NavLink to="/explain" style={navLinkStyle}>Why?</NavLink>
+          <NavLink to="/recommend" style={navLinkStyle}>Recommend</NavLink>
+          <NavLink to="/harvest" style={navLinkStyle}>Harvest</NavLink>
           <div style={{ width: 1, height: 24, background: 'var(--clr-border)', margin: '0 8px' }} />
           <LanguageToggle language={language} onChange={setLanguage} />
         </div>
@@ -82,7 +81,7 @@ function App() {
         textAlign: 'center', padding: '2rem', color: 'var(--clr-text-muted)',
         fontSize: 13, borderTop: '1px solid var(--clr-border)', background: '#fff',
       }}>
-        Made with 🌱 for MP Farmers • Powered by PyTorch + Open-Meteo + data.gov.in
+        Made for MP Farmers • Powered by PyTorch + Open-Meteo + data.gov.in
       </footer>
     </Router>
   );
