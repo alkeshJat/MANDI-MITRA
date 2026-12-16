@@ -16,9 +16,9 @@ async def _background_mandi_sync():
     if not settings.DATAGOV_API_KEY:
         return
     try:
-        from scripts.fetch_live_mandi_data import main as sync_mandi_data
+        from scripts.fetch_live_mandi_data import sync_live_data
         logger.info("Starting background Agmarknet live price sync...")
-        await sync_mandi_data()
+        await sync_live_data()
     except Exception as e:
         logger.warning(f"Background Agmarknet sync skipped/failed: {e}")
 
