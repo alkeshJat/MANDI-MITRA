@@ -97,6 +97,38 @@ class DataService:
             logger.warning(f"SQLite query failed: {e}")
             return []
 
+    def _query_latest_prices(self, crop: str, mandi: str, limit: int) -> list:
+        """Query the most recent real price rows available in SQLite for a crop/mandi."""
+        try:
+            conn = sqlite3.connect(self.db_path)
+            conn.row_factory = sqlite3.Row
+            cursor = conn.execute(
+                """SELECT date, crop, mandi, min_price, max_price, modal_price, arrival_tonnes
+                   FROM prices
+                   WHERE crop = ? AND mandi = ?
+                   ORDER BY date DESC
+                   LIMIT ?""",
+                (crop, mandi, limit)
+            )
+            rows = list(reversed(cursor.fetchall()))
+            conn.close()
+
+            return [
+                {
+                    "date": datetime.strptime(row["date"], "%Y-%m-%d"),
+                    "crop": row["crop"],
+                    "mandi": row["mandi"],
+                    "min_price": row["min_price"],
+                    "max_price": row["max_price"],
+                    "modal_price": row["modal_price"],
+                    "arrival_tonnes": row["arrival_tonnes"],
+                }
+                for row in rows
+            ]
+        except Exception as e:
+            logger.warning(f"SQLite latest query failed: {e}")
+            return []
+
     def _generate_synthetic_prices(self, crop: str, mandi: str, num_days: int) -> list:
         """Generate realistic synthetic price data for demo/fallback."""
         crop_info = CROP_BASE_PRICES.get(crop, {"base": 2500, "volatility": 200, "seasonal_amp": 300})
@@ -137,8 +169,10 @@ class DataService:
         end_date = datetime.now()
         start_date = end_date - timedelta(days=lookback_days + 10)
 
-        # Try SQLite first
+        # Try SQLite recent window first, then latest available real records in SQLite
         prices = self._query_prices(crop, mandi, start_date, end_date, lookback_days + 10)
+        if not prices:
+            prices = self._query_latest_prices(crop, mandi, lookback_days + 10)
 
         if prices:
             logger.info(f"Loaded {len(prices)} real prices from SQLite for {crop}/{mandi}")
