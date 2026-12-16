@@ -36,6 +36,7 @@ MANDI_OFFSETS = {
 class DataService:
     def __init__(self):
         self.db_path = DB_PATH
+        self._weather_cache = {}  # (mandi, start, end) -> (expires_at, data)
         self._init_db()
 
     def _init_db(self):
@@ -197,6 +198,12 @@ class DataService:
             "default": (23.2599, 77.4126),
         }
         lat, lng = MANDI_COORDS.get(mandi, MANDI_COORDS["default"])
+        cache_key = (mandi, start_date.strftime("%Y-%m-%d"), end_date.strftime("%Y-%m-%d"))
+        now = datetime.now()
+        cached = self._weather_cache.get(cache_key)
+        if cached and cached[0] > now:
+            return cached[1]
+
         try:
             async with httpx.AsyncClient() as client:
                 r = await client.get(
@@ -212,10 +219,15 @@ class DataService:
                 )
                 if r.status_code != 200:
                     logger.warning(f"Weather API returned {r.status_code}: {r.text[:200]}")
+                    # Back off for 15 minutes on rate-limit/errors to avoid repeated 429s
+                    self._weather_cache[cache_key] = (now + timedelta(minutes=15), {})
                     return {}
-                return r.json().get("daily", {})
+                daily = r.json().get("daily", {})
+                self._weather_cache[cache_key] = (now + timedelta(hours=1), daily)
+                return daily
         except Exception as e:
             logger.warning(f"Weather fetch failed: {e}. Using defaults.")
+            self._weather_cache[cache_key] = (now + timedelta(minutes=15), {})
             return {}
 
     def _build_features(self, prices: list, weather: dict, lookback_days: int) -> np.ndarray:
